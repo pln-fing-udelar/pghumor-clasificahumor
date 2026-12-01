@@ -38,7 +38,7 @@ templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
 
 if "SENTRY_DSN" in os.environ:
     sentry_sdk.init(
-        send_default_pii=True,
+        data_collection={"user_info": True},
         traces_sample_rate=1.0,
         integrations=[LoggingIntegration(level=logging.INFO, event_level=logging.ERROR)],
     )
