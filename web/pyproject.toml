@@ -13,7 +13,7 @@ dependencies = [
     "jinja2<4",
     "pydantic>=2,<3",
     "python-multipart<1",
-    "sentry-sdk<3",
+    "sentry-sdk<4",
     "sqlalchemy[asyncmy]<3",
     "starlette",
     "uvicorn<1",
