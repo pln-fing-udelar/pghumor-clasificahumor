@@ -1,3 +1,5 @@
+# Dependabot doesn't open update PRs on its own (`open-pull-requests-limit: 0`).
+# To update the dependencies, run `uv lock --upgrade` (or bump them by hand), or set the limits back above 0.
 version: 2
 updates:
   - package-ecosystem: uv
@@ -5,7 +7,7 @@ updates:
     schedule:
       interval: monthly
       time: "08:00"
-    open-pull-requests-limit: 10
+    open-pull-requests-limit: 0
     assignees:
       - bryant1410
   - package-ecosystem: github-actions
@@ -13,7 +15,7 @@ updates:
     schedule:
       interval: monthly
       time: "08:00"
-    open-pull-requests-limit: 10
+    open-pull-requests-limit: 0
     assignees:
       - bryant1410
   - package-ecosystem: docker
@@ -21,7 +23,7 @@ updates:
     schedule:
       interval: monthly
       time: "08:00"
-    open-pull-requests-limit: 10
+    open-pull-requests-limit: 0
     assignees:
       - bryant1410
   - package-ecosystem: docker
@@ -29,6 +31,6 @@ updates:
     schedule:
       interval: monthly
       time: "08:00"
-    open-pull-requests-limit: 10
+    open-pull-requests-limit: 0
     assignees:
       - bryant1410
