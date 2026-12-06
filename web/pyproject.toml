@@ -46,6 +46,7 @@ dev = [
     "pytest-asyncio>=0.24,<2",
     "pytest-cov>=6,<8",
     "ruff>=0.3,<1",
+    "sentry-cli>=4.6,<5",
     "ty<1",
     "types-tqdm",
 ]

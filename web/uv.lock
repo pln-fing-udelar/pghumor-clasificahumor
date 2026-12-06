@@ -211,6 +211,7 @@ dev = [
     { name = "pytest-asyncio" },
     { name = "pytest-cov" },
     { name = "ruff" },
+    { name = "sentry-cli" },
     { name = "ty" },
     { name = "types-tqdm" },
 ]
@@ -249,6 +250,7 @@ dev = [
     { name = "pytest-asyncio", specifier = ">=0.24,<2" },
     { name = "pytest-cov", specifier = ">=6,<8" },
     { name = "ruff", specifier = ">=0.3,<1" },
+    { name = "sentry-cli", specifier = ">=4.6,<5" },
     { name = "ty", specifier = "<1" },
     { name = "types-tqdm" },
 ]
@@ -1193,6 +1195,19 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/1c/03/e834bcd866f2f8a49a85eaff47340affa3bfa391ee9912a952a1faa68c7b/secretstorage-3.5.0.tar.gz", hash = "sha256:f04b8e4689cbce351744d5537bf6b1329c6fc68f91fa666f60a380edddcd11be", size = 19884, upload-time = "2025-11-23T19:02:53.191Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b7/46/f5af3402b579fd5e11573ce652019a67074317e18c1935cc0b4ba9b35552/secretstorage-3.5.0-py3-none-any.whl", hash = "sha256:0ce65888c0725fcb2c5bc0fdb8e5438eece02c523557ea40ce0703c266248137", size = 15554, upload-time = "2025-11-23T19:02:51.545Z" },
+]
+
+[[package]]
+name = "sentry-cli"
+version = "4.6.0"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/6c/22/e3152a7e491875e6a2bfbf1256721f6013b5bfdb7a8a3f76b75677fd2c38/sentry_cli-4.6.0-py3-none-macosx_13_0_arm64.whl", hash = "sha256:ba33eeb9b5380a955614cf62dfd06b3a904311664b0a8555503ff720b73f9efc", size = 30197430, upload-time = "2026-12-06T03:29:54.354Z" },
+    { url = "https://files.pythonhosted.org/packages/4c/5c/380cb23b5e591776f829dc2e3e36158e0b190c0bf37aca92ca65c0c0013b/sentry_cli-4.6.0-py3-none-macosx_13_0_x86_64.whl", hash = "sha256:ece887b7f0a269a19e89ac0f8a762944648150ce2169b6e73e3da139596bed8f", size = 35312345, upload-time = "2026-12-06T03:29:47.272Z" },
+    { url = "https://files.pythonhosted.org/packages/b2/6f/5c5535b05f66ca903493bdf1a56174e2fbf79d857c6f323756682ef4ca8a/sentry_cli-4.6.0-py3-none-manylinux_2_28_aarch64.whl", hash = "sha256:13ee867b262bea53587d86b0e2887e22bdcafdbaebf7f5511f08d1e487e52441", size = 37695853, upload-time = "2026-12-06T03:29:59.028Z" },
+    { url = "https://files.pythonhosted.org/packages/de/6a/9850d524ec696421760eff0a62ba081723b3d65268865201d8f96728173b/sentry_cli-4.6.0-py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:5db7b425f0581466ac5fe3ab2a92b954914e984069611400bae0abad767df994", size = 34783706, upload-time = "2026-12-06T03:29:49.75Z" },
+    { url = "https://files.pythonhosted.org/packages/a3/58/db636fc4665e79a74e8beb9a1fedeecdb5a4ffc97b016946fb562e07a6a6/sentry_cli-4.6.0-py3-none-win_amd64.whl", hash = "sha256:22803a8a418c44af976ae099225e98b62bd55d23196d96a437946cad51e97f24", size = 29503068, upload-time = "2026-12-06T03:29:52.042Z" },
+    { url = "https://files.pythonhosted.org/packages/05/45/c8914037b8d201c82a0e6b7513aaee72d0bdc3b5d48f72a83d4a83e6c40c/sentry_cli-4.6.0-py3-none-win_arm64.whl", hash = "sha256:e29595c21aae5e13361f799dbe63f4bb8fb0b01f4d793f1b607495633401148b", size = 25353809, upload-time = "2026-12-06T03:29:56.825Z" },
 ]
 
 [[package]]
