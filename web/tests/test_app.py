@@ -105,7 +105,7 @@ async def test_prolific_consent_and_finish_routes(client: httpx2.AsyncClient) ->
         follow_redirects=False,
     )
     assert res_finish.status_code == 303
-    assert "prolific.co" in res_finish.headers.get("Location", "")
+    assert res_finish.headers.get("Location", "") == "https://app.prolific.com/submissions/complete?cc=5E395F77"
 
 
 async def test_stats_route(client: httpx2.AsyncClient) -> None:

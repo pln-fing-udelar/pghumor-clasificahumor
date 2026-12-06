@@ -218,7 +218,7 @@ async def prolific_finish_route(
         database.prolific_finish, request.state.database_engine, request.state.session_id, comments
     )
     return RedirectResponse(
-        url="https://app.prolific.co/submissions/complete?cc=5E395F77",
+        url="https://app.prolific.com/submissions/complete?cc=5E395F77",
         status_code=status.HTTP_303_SEE_OTHER,
     )
 
