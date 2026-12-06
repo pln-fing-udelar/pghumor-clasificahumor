@@ -17,6 +17,14 @@ repos:
         language: system
         types_or: [ python, pyi, jupyter ]
         require_serial: true
+      # Fail if web/pyproject.toml changed without re-locking (CI runs `uv sync --locked`).
+      - id: uv-lock-check
+        name: uv lock in sync
+        entry: uv lock --check --directory web
+        language: system
+        files: ^web/(pyproject\.toml|uv\.lock)$
+        pass_filenames: false
+        require_serial: true
       # ty checks the full configured project to catch type errors in unchanged callers/dependents.
       - id: types
         name: types
@@ -26,3 +34,79 @@ repos:
         pass_filenames: false
         types_or: [ python, pyi, jupyter ]
         require_serial: true
+
+      # Shell scripts, GitHub workflows, and Dependabot's config.
+      - id: shellcheck
+        name: shellcheck
+        description: "Lint the shell scripts"
+        entry: uv run --project web --frozen shellcheck
+        language: system
+        types: [ shell ]
+      - id: actionlint
+        name: actionlint
+        description: "Lint the GitHub workflows"
+        entry: uv run --project web --frozen actionlint
+        language: system
+        files: ^\.github/workflows/.*\.ya?ml$
+      - id: zizmor
+        name: zizmor
+        description: "Security audit of the GitHub workflows and Dependabot's config (offline here; CI also asks GitHub)"
+        entry: uv run --project web --frozen zizmor --offline
+        language: system
+        files: ^\.github/(workflows/.*|dependabot)\.ya?ml$
+
+      # Plain file hygiene (the pre-commit-hooks package, from the environment like the rest).
+      - id: check_yaml
+        name: check yaml
+        entry: uv run --project web --frozen check-yaml
+        language: system
+        types: [ yaml ]
+      - id: check_toml
+        name: check toml
+        entry: uv run --project web --frozen check-toml
+        language: system
+        types: [ toml ]
+      - id: check_json
+        name: check json
+        entry: uv run --project web --frozen check-json
+        language: system
+        types: [ json ]
+      - id: end_of_file_fixer
+        name: end of file
+        entry: uv run --project web --frozen end-of-file-fixer
+        language: system
+        types: [ text ]
+      - id: trailing_whitespace
+        name: trailing whitespace
+        entry: uv run --project web --frozen trailing-whitespace-fixer --markdown-linebreak-ext=md
+        language: system
+        types: [ text ]
+      - id: mixed_line_ending
+        name: line endings
+        entry: uv run --project web --frozen mixed-line-ending
+        language: system
+        types: [ text ]
+      - id: check_merge_conflict
+        name: merge conflict markers
+        entry: uv run --project web --frozen check-merge-conflict
+        language: system
+        types: [ text ]
+      - id: check_added_large_files
+        name: large files
+        entry: uv run --project web --frozen check-added-large-files --maxkb=1024
+        language: system
+      - id: detect_private_key
+        name: private keys
+        entry: uv run --project web --frozen detect-private-key
+        language: system
+        types: [ text ]
+      - id: executables_have_shebangs
+        name: executables have shebangs
+        entry: uv run --project web --frozen check-executables-have-shebangs
+        language: system
+        types: [ text, executable ]
+      - id: shebang_scripts_are_executable
+        name: shebang scripts are executable
+        entry: uv run --project web --frozen check-shebang-scripts-are-executable
+        language: system
+        types: [ text ]

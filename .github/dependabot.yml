@@ -8,6 +8,8 @@ updates:
       interval: monthly
       time: "08:00"
     open-pull-requests-limit: 0
+    cooldown:
+      default-days: 7
     assignees:
       - bryant1410
   - package-ecosystem: github-actions
@@ -16,6 +18,8 @@ updates:
       interval: monthly
       time: "08:00"
     open-pull-requests-limit: 0
+    cooldown:
+      default-days: 7
     assignees:
       - bryant1410
   - package-ecosystem: docker
@@ -24,6 +28,8 @@ updates:
       interval: monthly
       time: "08:00"
     open-pull-requests-limit: 0
+    cooldown:
+      default-days: 7
     assignees:
       - bryant1410
   - package-ecosystem: docker
@@ -32,5 +38,7 @@ updates:
       interval: monthly
       time: "08:00"
     open-pull-requests-limit: 0
+    cooldown:
+      default-days: 7
     assignees:
       - bryant1410
