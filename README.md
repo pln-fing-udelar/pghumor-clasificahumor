@@ -6,7 +6,7 @@
 
 Website to crowd-annotate tweets for Humor Research. Originally created for
 [pgHumor](https://github.com/pln-fing-udelar/pghumor), and also used in the
-[HAHA competitions](http://www.fing.edu.uy/inco/grupos/pln/haha). If you want to learn general information about the 
+[HAHA competitions](http://www.fing.edu.uy/inco/grupos/pln/haha). If you want to learn general information about the
 data and its format, see the [HUMOR](https://github.com/pln-fing-udelar/humor) website.
 
 ## Software Stack
@@ -191,7 +191,7 @@ The repo was first cloned in production in `/opt/clasificahumor`. The following 
 git config receive.denyCurrentBranch updateInstead
 ```
 
-The file `/opt/clasificahumor/.git/hooks/post-update` in production has been set with the following content to 
+The file `/opt/clasificahumor/.git/hooks/post-update` in production has been set with the following content to
 deploy on `git push`:
 
 ```bash
@@ -237,9 +237,9 @@ ACCESS_TOKEN=...
 ACCESS_TOKEN_SECRET=...
 ```
 
-> Note that normally we wouldn't need the access token and access token secret as we're not authenticating other users 
-> to this "Twitter app." However, the app access token can be used to act in the name of the Twitter app user owner 
-> (user-based authentication), and thus gain greater Twitter API rate limits than in an app-based authentication context. 
+> Note that normally we wouldn't need the access token and access token secret as we're not authenticating other users
+> to this "Twitter app." However, the app access token can be used to act in the name of the Twitter app user owner
+> (user-based authentication), and thus gain greater Twitter API rate limits than in an app-based authentication context.
 
 #### Download tweets from the hose
 

@@ -9,48 +9,75 @@ on:
   merge_group:
   release:
     types: [ published ]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   lint:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     defaults:
       run:
         working-directory: web
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
       - name: Install uv and set the python version
-        uses: astral-sh/setup-uv@v10.4.0
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
         with:
           python-version: '3.15'
           working-directory: web
       - name: Install the project
         run: uv sync --locked
       - name: Lint with Ruff
-        run: uv run ruff check
+        run: uv run --frozen ruff check
       - name: Check formatting with Ruff
-        run: uv run ruff format --check
+        if: ${{ !cancelled() }}
+        run: uv run --frozen ruff format --check
       - name: Type-check with ty
-        run: uv run ty check
+        if: ${{ !cancelled() }}
+        run: uv run --frozen ty check
+      - name: The other pre-commit hooks (actionlint, zizmor offline, shellcheck, file hygiene)
+        if: ${{ !cancelled() }}
+        working-directory: .
+        env:
+          # The ones above already ran.
+          SKIP: lint_fix,format,types
+        run: uv run --project web --frozen pre-commit run --all-files --show-diff-on-failure
+      - name: Audit the workflows online (known-vulnerable actions, impostor commits)
+        if: ${{ !cancelled() }}
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: uv run --project web --frozen zizmor --format=github .github
 
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: web
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
       - name: Install uv and set the python version
-        uses: astral-sh/setup-uv@v10.4.0
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
         with:
           python-version: '3.15'
           working-directory: web
       - name: Install the project
         run: uv sync --locked
       - name: Test
-        run: uv run pytest --cov-fail-under=90 --cov-report=xml
+        run: uv run --frozen pytest --cov-fail-under=90 --cov-report=xml
       - name: Upload coverage artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: coverage-report
           path: web/test-reports/coverage.xml
@@ -59,19 +86,22 @@ jobs:
   upload-coverage:
     needs: test
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       id-token: write
       contents: read
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
       - name: Download coverage artifact
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
         with:
           name: coverage-report
           path: test-reports
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v7
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5  # v7.1.1
         with:
           files: ./test-reports/coverage.xml
           use_oidc: true

@@ -49,6 +49,11 @@ uv run ty check
 uv run pytest --cov-fail-under=90 --cov-report=term-missing
 ```
 
+The pre-commit hooks (`.pre-commit-config.yaml`) also check that `uv.lock` is in sync, and run shellcheck, actionlint,
+zizmor (workflow security), and file hygiene checks; CI runs them all. Run them with
+`uv run --project web pre-commit run --all-files` from the repo root. The GitHub Actions are pinned to commit SHAs
+(with the version in a comment). Dependabot doesn't open update PRs on its own, so update the pins by hand.
+
 Configuration in `pyproject.toml`: Python `>=3.15` (using PEP 810 `lazy import` checked by Ruff `TID255`), line length 120.
 
 ## Important Details
