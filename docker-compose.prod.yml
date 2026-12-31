@@ -16,6 +16,7 @@ services:
     image: nginxproxy/nginx-proxy
     labels:
       com.github.nginx-proxy.nginx: "true"
+      com.centurylinklabs.watchtower.enable: "true"
     ports:
       - '80:80'
       - '443:443'
@@ -29,6 +30,8 @@ services:
     restart: always
   letsencrypt:
     image: nginxproxy/acme-companion
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     depends_on:
       - nginx-proxy
     volumes:
@@ -39,6 +42,19 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     networks:
       - reverse_proxy_net
+    restart: always
+  watchtower:
+    image: nickfedor/watchtower
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
+    environment:
+      - TZ=America/Montevideo
+      - WATCHTOWER_LABEL_ENABLE=true
+      - WATCHTOWER_CLEANUP=true
+      - WATCHTOWER_COOLDOWN_DELAY=7d
+      - WATCHTOWER_SCHEDULE=0 0 4 * * *
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
     restart: always
 networks:
   reverse_proxy_net:
