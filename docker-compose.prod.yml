@@ -13,9 +13,9 @@ services:
   database:
     restart: always
   nginx-proxy:
-    image: jwilder/nginx-proxy
+    image: nginxproxy/nginx-proxy
     labels:
-      com.github.jrcs.letsencrypt_nginx_proxy_companion.nginx_proxy: "true"
+      com.github.nginx-proxy.nginx: "true"
     ports:
       - '80:80'
       - '443:443'
@@ -28,8 +28,11 @@ services:
       - reverse_proxy_net
     restart: always
   letsencrypt:
-    image: jrcs/letsencrypt-nginx-proxy-companion
+    image: nginxproxy/acme-companion
+    depends_on:
+      - nginx-proxy
     volumes:
+      - acme:/etc/acme.sh
       - certs:/etc/nginx/certs:rw
       - vhost:/etc/nginx/vhost.d
       - html:/usr/share/nginx/html
@@ -40,6 +43,7 @@ services:
 networks:
   reverse_proxy_net:
 volumes:
+  acme:
   certs:
   html:
   vhost:
