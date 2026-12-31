@@ -196,9 +196,11 @@ deploy on `git push`:
 
 ```bash
 #!/usr/bin/env bash
+set -euo pipefail
 
 pushd .. > /dev/null  # So it loads the .env file in the working directory.
-docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+docker compose -f docker-compose.yml -f docker-compose.prod.yml build --pull
+docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --pull always
 popd > /dev/null
 ```
 
