@@ -204,6 +204,39 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --pull alw
 popd > /dev/null
 ```
 
+To keep pre-built images (`nginx-proxy`, `acme-companion`, and `watchtower`) up to date automatically,
+`docker-compose.prod.yml` runs [Watchtower](https://watchtower.nickfedor.com) daily at 04:00 (`America/Montevideo`)
+with opt-in container labels, image cleanup, and a 7-day cooldown.
+
+To also refresh the base images of locally built services (`web` and `database`) between deploys and prune old build
+cache, `/opt/rebuild-images.sh` is scheduled monthly via `crontab -e`:
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "=== $(date -Is) Starting monthly rebuild ==="
+
+for dir in /opt/clasificahumor /opt/mwahaha-vote-webapp; do
+  echo "--- Rebuilding $dir ---"
+  cd "$dir"
+  docker compose -f docker-compose.yml -f docker-compose.prod.yml build --pull
+  docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+done
+
+echo "--- Pruning old images and excess build cache ---"
+docker image prune -f
+docker builder prune -f --reserved-space=2GB
+
+echo "=== $(date -Is) Done ==="
+```
+
+With the cron entry (07:30 UTC on the 1st of each month, i.e., 04:30 `America/Montevideo`):
+
+```cron
+30 7 1 * * /opt/rebuild-images.sh >> /opt/rebuild-images.log 2>&1
+```
+
 ## Deploy to production
 
 Add a git remote to push to production:
